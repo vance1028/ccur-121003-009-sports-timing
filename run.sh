@@ -15,6 +15,12 @@ case "${1:-}" in
         vvp build/pin.vvp
         test -s build/pins.vcd
         ;;
+    environment)
+        case "${2:-normal}" in normal) boundary=0 ;; boundary) boundary=1 ;; *) exit 2 ;; esac
+        iverilog -g2005 -s environment_tb -P environment_tb.BOUNDARY=$boundary -o build/environment.vvp fixture/environment_tb.v
+        vvp build/environment.vvp
+        test -s build/environment.vcd
+        ;;
     synth-fixture)
         yosys -Q -p 'read_verilog fixture/trace_rom.v; hierarchy -check -top trace_rom; proc; select -assert-none t:$dlatch t:$adlatch; synth -top trace_rom; check -assert; write_json build/fixture.json' > build/fixture-synth.log
         test -s build/fixture.json
