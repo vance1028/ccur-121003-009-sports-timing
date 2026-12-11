@@ -1,0 +1,25 @@
+{
+  "name": "generated",
+  "clear_us": 30,
+  "trace": "generated.trace",
+  "steps": [
+    {"op": "cal", "id": 0, "lo": 1, "hi": 4},
+    {"op": "lane_cal", "lane": 0, "id": 0},
+    {"op": "lane_cal", "lane": 1, "id": 0},
+    {"op": "config", "group": 9, "mask": 3, "window": 20000},
+    {"op": "start"},
+    {"op": "ticks", "n": 2},
+    {"op": "rise", "lane": 0},
+    {"op": "ticks", "n": 3},
+    {"op": "rise", "lane": 1},
+    {"op": "ticks", "n": 2},
+    {"op": "fall", "lane": 0},
+    {"op": "fall", "lane": 1},
+    {"op": "ticks", "n": 4},
+    {"op": "expect", "expr": "q_meta[18]", "msg": "generated: interval overlap"},
+    {"op": "ref", "group": 9, "lane": 1, "lo": 0, "hi": 0},
+    {"op": "ticks", "n": 2},
+    {"op": "read_lane", "lane": 1},
+    {"op": "dump", "bank": 0, "group": 9}
+  ]
+}

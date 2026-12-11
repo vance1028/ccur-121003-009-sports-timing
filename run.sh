@@ -21,6 +21,10 @@ case "${1:-}" in
         vvp build/environment.vvp
         test -s build/environment.vcd
         ;;
+    test)
+        shift
+        exec sh sim/run_tests.sh "$@"
+        ;;
     synth-fixture)
         yosys -Q -p 'read_verilog fixture/trace_rom.v; hierarchy -check -top trace_rom; proc; select -assert-none t:$dlatch t:$adlatch; synth -top trace_rom; check -assert; write_json build/fixture.json' > build/fixture-synth.log
         test -s build/fixture.json
